@@ -9,7 +9,6 @@
   "private": true,
   "homepage": "./",
   "scripts": {
-    "generate:types": "openapi-typescript ../daap-server/schema/openApi-schema.json -o src/types/api.d.ts",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
