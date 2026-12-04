@@ -14,8 +14,7 @@ daap/
 │       ├── hooks/              # platform-specific hook implementations
 │       └── utils/              # shared utilities
 ├── integration/                # gitignored — integration repos checked out here
-│   ├── wp/                     # daap-wp-integration (WordPress)
-│   └── standalone/             # example standalone integration
+│   └── wp/                     # daap-wp-integration (WordPress)
 └── vite.shared.config.ts       # shared Vite factory used by all integration configs
 ```
 
@@ -44,16 +43,22 @@ Builds are always triggered **from the integration repo**, not from `daap/`:
 # 1. Install dependencies (once, from daap root)
 yarn install
 
-# 2. Check out integration repos
+# 2. Check out the WP integration repo
 git clone git@github.com:forcerefresh/daap-wp-integration.git integration/wp
+
+# 3. Create the WP integration .env from the template
+cp integration/wp/.env-example integration/wp/.env
+# Edit integration/wp/.env and fill in VITE_SAAS_API_URL and logger levels
 ```
 
 ## Running WP
 
+From the `daap/` root:
+
 ```sh
 cd integration/wp
-yarn dev      # watch mode — rebuilds dist/index.js on every save
-yarn serve    # second terminal — serves dist/ on http://127.0.0.1:8080
+yarn dev      # Terminal 1 — watch mode, rebuilds dist/index.js on every save
+yarn serve    # Terminal 2 — serves dist/ on http://127.0.0.1:8080
 ```
 
 See [integration/wp/README.md](integration/wp/README.md) for the full WordPress local setup.
