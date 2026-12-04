@@ -69,9 +69,9 @@ For a different integration, update the `@platform` path in `tsconfig.json` acco
 
 ## Package scripts (daap root)
 
-| Script                | Description                                      |
-| --------------------- | ------------------------------------------------ |
-| `yarn generate:types` | Regenerate OpenAPI types from daap-server schema |
-| `yarn lint`           | Run ESLint on `src/`                             |
-| `yarn lint:fix`       | Run ESLint with auto-fix                         |
-| `yarn analyze`        | Bundle size analysis on `dist/`                  |
+| Script          | Description                   |
+| --------------- | ----------------------------- |
+| `yarn lint`     | Run ESLint on `src/`          |
+| `yarn lint:fix` | Run ESLint with auto-fix      |
+| `yarn analyze`  | Bundle size analysis on `dist/` |
+
