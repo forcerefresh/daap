@@ -53,7 +53,6 @@ import { BreakpointConfiguration } from "webslider-sdk/lib/common/i-breakpoint-c
 
 import { convertRGBColor2CSSProperties } from "../../utils/utils";
 import { IPlayerData } from "../../export/i-export-html";
-import { useWindowSize } from "../../utils/hooks/window-size";
 import { ToolsContext } from "../../utils/tools/ToolsProvider";
 import { StageManagerContext } from "./StageManagerProvider";
 import { StageToolEnum } from "../../utils/selection-manager/types";
@@ -191,19 +190,23 @@ const StagePanelNew: React.FC<IStagePanel> = (props) => {
   }
   // -------- PLAYER <<
 
-  const { height: windowHeight, width: windowWidth } = useWindowSize();
-
   const stagePanelElementRef = useRef<HTMLDivElement | null>(null);
   const stageElementRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    if (stagePanelElementRef.current) {
-      _setViewPortSize({
-        w: stagePanelElementRef.current.clientWidth,
-        h: stagePanelElementRef.current.clientHeight,
-      });
-    }
-  }, [stagePanelElementRef, windowWidth, windowHeight]);
+    const el = stagePanelElementRef.current;
+    if (!el) return;
+
+    const update = () => {
+      _setViewPortSize({ w: el.clientWidth, h: el.clientHeight });
+    };
+
+    const observer = new ResizeObserver(update);
+    observer.observe(el);
+    update();
+
+    return () => observer.disconnect();
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     setRefs(stagePanelElementRef, stageElementRef);

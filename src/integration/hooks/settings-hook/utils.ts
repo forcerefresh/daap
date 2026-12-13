@@ -13,5 +13,7 @@ export function scaleApp(zoom: number) {
 
     appEl.style.setProperty("--daap-forcerefresh-app-height", appHeightCssProp);
     appEl.style.setProperty("--daap-forcerefresh-app-width", appWidthCssProp);
+    appEl.style.width = appWidthCssProp;
+    appEl.style.height = appHeightCssProp;
   }
 }
