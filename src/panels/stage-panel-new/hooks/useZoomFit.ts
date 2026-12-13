@@ -36,10 +36,27 @@ export function useZoomFit({
   _setZoomFit,
 }: UseZoomFitParams) {
   const disableZoomUpdateRef = useRef<boolean>(false);
+  const prevAppZoomRef = useRef<number>(appZoom);
+  // Set when appZoom changes so the next viewPortSize update (after DOM
+  // inflation via scaleApp) triggers a zoom-fit with the correct dimensions.
+  const pendingZoomFitRef = useRef<boolean>(false);
 
-  // Initial zoom-to-fit on mount, then disabled after 2s
+  // Initial zoom-to-fit on mount, then disabled after 2s.
+  // When appZoom changes the DOM is inflated by scaleApp *after* the Redux
+  // update, so we skip zoom-fit on the appZoom render and defer it to the
+  // subsequent viewPortSize change fired by the ResizeObserver.
   useEffect(() => {
-    if (disableZoomUpdateRef.current) return;
+    const appZoomChanged = prevAppZoomRef.current !== appZoom;
+    prevAppZoomRef.current = appZoom;
+
+    if (appZoomChanged) {
+      pendingZoomFitRef.current = true;
+      return;
+    }
+
+    if (disableZoomUpdateRef.current && !pendingZoomFitRef.current) return;
+
+    pendingZoomFitRef.current = false;
 
     const newTransform = getInitialStageTransform(
       viewPortSize,
