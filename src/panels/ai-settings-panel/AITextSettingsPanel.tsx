@@ -23,8 +23,20 @@ interface ITextAISettings {
   providerConfig?: {
     replicate?: {
       model?: string;
+      key?: string;
+    };
+    anthropic?: {
+      model?: string;
+      key?: string;
+    };
+    openai?: {
+      key?: string;
+    };
+    deepseek?: {
+      key?: string;
     };
   };
+  /** @deprecated use providerConfig[provider].key instead */
   key?: string;
   promptFixGrammar?: string;
   promptShorten?: string;
@@ -53,21 +65,68 @@ const formDefaults = {
 } satisfies ITextAISettings;
 
 const aiProviders = [
+  { label: "Select AI provider...", value: "" },
+  { label: "Replicate", value: "replicate" },
+  { label: "Deep Seek", value: "deepseek" },
+  { label: "Open AI", value: "openai" },
+  { label: "Claude (Anthropic)", value: "anthropic" },
+];
+
+const claudeModels = [
+  { label: "Select model...", value: "", description: "" },
   {
-    label: "Select AI provider...",
-    value: "",
+    label: "Claude Sonnet 5.5",
+    value: "claude-sonnet-5-5",
+    description: "Latest Sonnet — best balance of speed and quality",
   },
   {
-    label: "Replicate",
-    value: "replicate",
+    label: "Claude Sonnet 4.6",
+    value: "claude-sonnet-4-6",
+    description: "Previous Sonnet generation",
   },
   {
-    label: "Deep Seek",
-    value: "deepseek",
+    label: "Claude Opus 5.5",
+    value: "claude-opus-5-5",
+    description: "Most capable model",
   },
   {
-    label: "Open AI",
-    value: "openai",
+    label: "Claude Haiku 5.5",
+    value: "claude-haiku-5-5",
+    description: "Fastest, lowest cost",
+  },
+  {
+    label: "Claude Haiku 4.5",
+    value: "claude-haiku-4-5",
+    description: "Previous Haiku generation",
+  },
+];
+
+const replicateModels = [
+  { label: "Select model...", value: "", description: "" },
+  {
+    label: "GPT-4o (OpenAI via Replicate)",
+    value: "openai/gpt-4o",
+    description: "High quality, messages format",
+  },
+  {
+    label: "Llama 3 70B Instruct (Meta)",
+    value: "meta/meta-llama-3-70b-instruct",
+    description: "Open source, prompt format",
+  },
+  {
+    label: "Llama 3 8B Instruct (Meta)",
+    value: "meta/meta-llama-3-8b-instruct",
+    description: "Faster, lower cost",
+  },
+  {
+    label: "GLM-5.3 Flash (Z.AI)",
+    value: "zai-org/glm-5.3-flash",
+    description: "Best JSON output, constrained decoding",
+  },
+  {
+    label: "DeepSeek 67B Base",
+    value: "deepseek-ai/deepseek-67b-base:0f2469607b150ffd428298a6bb57874f3657ab04fc980f7b5aa8fdad7bd6b46b",
+    description: "max_new_tokens: 4096",
   },
 ];
 
@@ -165,36 +224,102 @@ const AITextSettingsPanel: React.FC<IAITextSettingsPanelMergedProps> = (
 
                   {formData.provider === "replicate" && (
                     <div className={css.group}>
-                      {getTextField(
+                      {getSelectField(
                         "Replicate model",
                         formData?.providerConfig?.replicate?.model ?? "",
+                        replicateModels.map((m) => ({ label: m.label, value: m.value })),
                         (value) => {
                           const newAiData = cloneDeep(formData);
-                          newAiData.providerConfig = {
-                            replicate: {
-                              model: value,
-                            },
-                          };
+                          newAiData.providerConfig = { ...newAiData.providerConfig, replicate: { ...newAiData.providerConfig?.replicate, model: value } };
+                          setFormData(newAiData);
+                        }
+                      )}
+                      {(() => {
+                        const selected = replicateModels.find(
+                          (m) => m.value === formData?.providerConfig?.replicate?.model
+                        );
+                        return selected?.description ? (
+                          <div style={{ fontSize: "11px", opacity: 0.6, marginTop: "4px" }}>
+                            {selected.description}
+                          </div>
+                        ) : null;
+                      })()}
+                      {getPasswordField(
+                        "Replicate API Key",
+                        formData?.providerConfig?.replicate?.key ?? "",
+                        (value) => {
+                          const newAiData = cloneDeep(formData);
+                          newAiData.providerConfig = { ...newAiData.providerConfig, replicate: { ...newAiData.providerConfig?.replicate, key: value ?? "" } };
                           setFormData(newAiData);
                         },
-                        "Recommended models: meta/meta-llama-3-70b-instruct, meta/meta-llama-3-8b-instruct, deepseek-ai/deepseek-r1"
+                        "Your Replicate API key from replicate.com/account/api-tokens"
                       )}
                     </div>
                   )}
 
-                  {formData.provider && (
-                    <>
-                      <div className={css.group}>
-                        {getPasswordField(
-                          "API Key",
-                          formData?.key,
-                          (value) => {
-                            setFormData({ ...formData, key: value ?? "" });
-                          },
-                          "API keys are typically created through the platform or service provided by the AI provider."
-                        )}
-                      </div>
-                    </>
+                  {formData.provider === "openai" && (
+                    <div className={css.group}>
+                      {getPasswordField(
+                        "OpenAI API Key",
+                        formData?.providerConfig?.openai?.key ?? "",
+                        (value) => {
+                          const newAiData = cloneDeep(formData);
+                          newAiData.providerConfig = { ...newAiData.providerConfig, openai: { key: value ?? "" } };
+                          setFormData(newAiData);
+                        },
+                        "Your OpenAI API key from platform.openai.com/api-keys"
+                      )}
+                    </div>
+                  )}
+
+                  {formData.provider === "deepseek" && (
+                    <div className={css.group}>
+                      {getPasswordField(
+                        "DeepSeek API Key",
+                        formData?.providerConfig?.deepseek?.key ?? "",
+                        (value) => {
+                          const newAiData = cloneDeep(formData);
+                          newAiData.providerConfig = { ...newAiData.providerConfig, deepseek: { key: value ?? "" } };
+                          setFormData(newAiData);
+                        },
+                        "Your DeepSeek API key from platform.deepseek.com"
+                      )}
+                    </div>
+                  )}
+
+                  {formData.provider === "anthropic" && (
+                    <div className={css.group}>
+                      {getSelectField(
+                        "Claude model",
+                        formData?.providerConfig?.anthropic?.model ?? "claude-sonnet-5-5",
+                        claudeModels.map((m) => ({ label: m.label, value: m.value })),
+                        (value) => {
+                          const newAiData = cloneDeep(formData);
+                          newAiData.providerConfig = { ...newAiData.providerConfig, anthropic: { ...newAiData.providerConfig?.anthropic, model: value } };
+                          setFormData(newAiData);
+                        }
+                      )}
+                      {(() => {
+                        const selected = claudeModels.find(
+                          (m) => m.value === (formData?.providerConfig?.anthropic?.model ?? "claude-sonnet-5-5")
+                        );
+                        return selected?.description ? (
+                          <div style={{ fontSize: "11px", opacity: 0.6, marginTop: "4px" }}>
+                            {selected.description}
+                          </div>
+                        ) : null;
+                      })()}
+                      {getPasswordField(
+                        "Anthropic API Key",
+                        formData?.providerConfig?.anthropic?.key ?? "",
+                        (value) => {
+                          const newAiData = cloneDeep(formData);
+                          newAiData.providerConfig = { ...newAiData.providerConfig, anthropic: { ...newAiData.providerConfig?.anthropic, key: value ?? "" } };
+                          setFormData(newAiData);
+                        },
+                        "Your Anthropic API key from console.anthropic.com/settings/keys"
+                      )}
+                    </div>
                   )}
                 </>
               )}

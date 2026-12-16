@@ -53,6 +53,7 @@ const AppSettingsPanel: React.FC<IAppSettingsPanelMergedProps> = (props) => {
         <SectionHeader
           onClick={() => toggleSection(GlobalPanelSections.Editor)}
         >
+          <span>Editor</span>
           <Button
             minimal
             small={true}
@@ -62,7 +63,6 @@ const AppSettingsPanel: React.FC<IAppSettingsPanelMergedProps> = (props) => {
                 : "caret-right"
             }
           ></Button>
-          Editor
         </SectionHeader>
         {visibleSectionIds[GlobalPanelSections.UiLayout] && (
           <div className={css.panel}>
@@ -243,6 +243,7 @@ const AppSettingsPanel: React.FC<IAppSettingsPanelMergedProps> = (props) => {
         <SectionHeader
           onClick={() => toggleSection(GlobalPanelSections.OtherSettings)}
         >
+          <span>General</span>
           <Button
             minimal
             small={true}
@@ -252,7 +253,6 @@ const AppSettingsPanel: React.FC<IAppSettingsPanelMergedProps> = (props) => {
                 : "caret-right"
             }
           ></Button>
-          General
         </SectionHeader>
         {visibleSectionIds[GlobalPanelSections.OtherSettings] && (
           <div className={css.panel}>

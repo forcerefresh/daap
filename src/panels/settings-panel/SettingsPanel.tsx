@@ -10,6 +10,8 @@ import { IntegrationContext } from "../../integration";
 import AppSettingsPanel from "../app-settings-panel/AppSettingsPanel";
 import AccountSettingsPanel from "../account-settings-panel/AccountSettingsPanel";
 import DevelopmentPanel from "../development-panel/DevelopmentPanel";
+import AITextSettingsPanelConnected from "../ai-settings-panel/AITextSettingsPanel";
+const AITextSettingsPanel = AITextSettingsPanelConnected as unknown as React.ComponentType<{}>;
 
 interface ISettingsPanelProps {
   onRequestClose: () => void;
@@ -68,6 +70,13 @@ const SettingsPanel: React.FC<ISettingsPanelMergedProps> = ({
               />
             )}
 
+          {globals.userRole === "ADMIN" && (
+            <Tab
+              id="ai"
+              title="AI Settings"
+              panel={<AITextSettingsPanel />}
+            />
+          )}
 
         </Tabs>
       </div>

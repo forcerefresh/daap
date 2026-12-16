@@ -343,18 +343,8 @@ const FontPreviewPanel = (props: IFontPreviewPanelMergedProps) => {
           <SectionHeader
             onClick={() => toggleSection(FontSections.MyFonts)}
           >
-            <Button
-              minimal
-              small={true}
-              icon={
-                visibleSectionIds[FontSections.MyFonts]
-                  ? "caret-down"
-                  : "caret-right"
-              }
-            ></Button>
             <span>My Fonts</span>
-
-            <div style={{ float: "right" }}>
+            <div>
               <Button
                 // minimal
                 small={true}
@@ -367,6 +357,15 @@ const FontPreviewPanel = (props: IFontPreviewPanelMergedProps) => {
                 Upload font
               </Button>
             </div>
+            <Button
+              minimal
+              small={true}
+              icon={
+                visibleSectionIds[FontSections.MyFonts]
+                  ? "caret-down"
+                  : "caret-right"
+              }
+            ></Button>
           </SectionHeader>
 
           {visibleSectionIds[FontSections.MyFonts] && (
@@ -425,6 +424,7 @@ const FontPreviewPanel = (props: IFontPreviewPanelMergedProps) => {
           <SectionHeader
             onClick={() => toggleSection(FontSections.GoogleFonts)}
           >
+            <span>Google fonts</span>
             <Button
               minimal
               small={true}
@@ -434,7 +434,6 @@ const FontPreviewPanel = (props: IFontPreviewPanelMergedProps) => {
                   : "caret-right"
               }
             ></Button>
-            Google fonts
           </SectionHeader>
 
           {visibleSectionIds[FontSections.GoogleFonts] && (

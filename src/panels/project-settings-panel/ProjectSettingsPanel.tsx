@@ -110,6 +110,7 @@ const ProjectPanel = (props: IProjectPanelMergedProps) => {
         <SectionHeader
           onClick={() => toggleSection(ProjectPanelSections.Project)}
         >
+          <span>Document</span>
           <Button
             minimal
             small={true}
@@ -119,7 +120,6 @@ const ProjectPanel = (props: IProjectPanelMergedProps) => {
                 : "caret-right"
             }
           ></Button>
-          Document
         </SectionHeader>
         {visibleSectionIds[ProjectPanelSections.Project] && (
           <div className={settingsCss.panel}>
