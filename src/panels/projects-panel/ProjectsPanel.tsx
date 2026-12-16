@@ -67,6 +67,12 @@ const ProjectsPanel: React.FC<IProjectsMergedProps> = (props) => {
     } catch (ex) {}
 
     (project as any).parentId = localStorage?.getItem("aiGenEditLayout_ParentLayoutId");
+    // AI "from scratch" layouts: link sizes of the same design (layout family)
+    // only for the project that was saved right after opening it from the AI generator
+    if (localStorage?.getItem("aiGenEditLayout_SavedProjectId") === id) {
+      (project as any).layoutFamilyId = localStorage?.getItem("aiGenEditLayout_FamilyId") ?? undefined;
+      (project as any).sizeKey = localStorage?.getItem("aiGenEditLayout_SizeKey") ?? undefined;
+    }
 
     if (layout) {
       await updateLayout(id, project as any);
@@ -76,6 +82,8 @@ const ProjectsPanel: React.FC<IProjectsMergedProps> = (props) => {
 
     localStorage.removeItem("aiGenEditLayout_ParentLayoutId");
     localStorage.removeItem("aiGenEditLayout_SavedProjectId");
+    localStorage.removeItem("aiGenEditLayout_FamilyId");
+    localStorage.removeItem("aiGenEditLayout_SizeKey");
 
     axios
       .post(`/api/v1/publish/${id}`, props)

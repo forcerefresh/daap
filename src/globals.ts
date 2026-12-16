@@ -13,6 +13,7 @@ import {
 import { IPlugin } from "webslider-sdk/lib/plugins/i-plugin";
 import { registerPlugin } from "webslider-sdk/lib/plugins/plugins-register";
 import { PagePreviewInternal } from "./panels/pages-simplified/PagePreview";
+import type { generateImages } from "./utils/image-generator/image-generator-utils";
 import { getFonts } from "./utils/fonts/fonts";
 import { getGoogleFontList } from "./utils/fonts/google-fonts";
 
@@ -30,6 +31,8 @@ export interface IWebSliderGlobalScope {
   unregisterObject?: typeof unregisterObject;
   getAppObjectDefinition?: typeof getAppObjectDefinition;
   PagePreviewInternal?: typeof PagePreviewInternal;
+  // Renders project pages offscreen to images (used by plugins for thumbnails)
+  generateImages?: typeof generateImages;
   registerExternalAnimation?: typeof registerExternalAnimation;
   unregisterAnimation?: typeof unregisterAnimation;
   // Font helpers

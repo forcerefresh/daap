@@ -52,6 +52,8 @@ export const useLayoutHook = () => {
     fonts,
     extensions,
     parentId,
+    layoutFamilyId,
+    sizeKey,
   }: {
     id: string;
     name: string;
@@ -72,6 +74,9 @@ export const useLayoutHook = () => {
     fonts: GetFontsFuncReturnType;
     extensions: IExtensionItem[];
     parentId?: string;
+    /** AI "from scratch" family (same design, different sizes) */
+    layoutFamilyId?: string;
+    sizeKey?: string;
   }): Promise<{
     id: string;
     name: string;
@@ -95,6 +100,8 @@ export const useLayoutHook = () => {
       fonts,
       extensions,
       parentId,
+      layoutFamilyId,
+      sizeKey,
     };
 
     const response = await axios.post(`/api/v1/layouts`, json);
@@ -115,6 +122,8 @@ export const useLayoutHook = () => {
       assetsUrls,
       fonts,
       extensions,
+      layoutFamilyId,
+      sizeKey,
     }: {
       name: string;
       description?: string;
@@ -133,6 +142,8 @@ export const useLayoutHook = () => {
       assetsUrls: GetAssetsUrlFuncReturnType;
       fonts: GetFontsFuncReturnType;
       extensions: IExtensionItem[];
+      layoutFamilyId?: string;
+      sizeKey?: string;
     },
   ): Promise<{
     id: string;
@@ -155,6 +166,8 @@ export const useLayoutHook = () => {
       assetsUrls,
       fonts,
       extensions,
+      layoutFamilyId,
+      sizeKey,
     };
 
     const response = await axios.put(`/api/v1/layouts/${id}`, json);

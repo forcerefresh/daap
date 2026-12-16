@@ -231,7 +231,10 @@ const SavePanel: React.FC<ISavePanelMergedProps> = (props) => {
         .then(
           (res: any) => {
             const { id, name, description, slides, created, modified, saveRevision, assetsUrls } = res;
-            if (localStorage?.getItem("aiGenEditLayout_ParentLayoutId")) {
+            if (
+              localStorage?.getItem("aiGenEditLayout_ParentLayoutId") ||
+              localStorage?.getItem("aiGenEditLayout_FamilyId")
+            ) {
               localStorage?.setItem("aiGenEditLayout_SavedProjectId", id);
             }
 
