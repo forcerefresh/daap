@@ -131,12 +131,19 @@ async function generateImage(args: {
   let fontEmbedCSS: string;
 
   return new Promise((resolve, reject) => {
-    const pl = new Player(playerData, playerHolderEl, {
+    let pl: any;
+    const timeoutId = setTimeout(() => {
+      try { pl?.clear(); } catch {}
+      reject(new Error("Player render timed out"));
+    }, 6000);
+
+    pl = new Player(playerData, playerHolderEl, {
       isApp: true,
       forceDevice: selectedDevice,
     });
 
     pl.onSlideStarted(async () => {
+      clearTimeout(timeoutId);
       let blobImage: Blob | null = null;
 
       if (isFirefox) {
@@ -193,7 +200,7 @@ async function generateImage(args: {
       }
     });
 
-    pl.play();
+    Promise.resolve(pl.play()).catch(reject);
   });
 }
 

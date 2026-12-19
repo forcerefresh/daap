@@ -36,6 +36,12 @@ interface ITextAISettings {
       key?: string;
     };
   };
+  imageProviderConfig?: {
+    replicate?: {
+      model?: string;
+      disableSafetyChecker?: boolean;
+    };
+  };
   /** @deprecated use providerConfig[provider].key instead */
   key?: string;
   promptFixGrammar?: string;
@@ -99,6 +105,13 @@ const claudeModels = [
     value: "claude-haiku-4-5",
     description: "Previous Haiku generation",
   },
+];
+
+const imageModels = [
+  { label: "Flux 1.1 Pro (default, safe)", value: "black-forest-labs/flux-1.1-pro" },
+  { label: "Google Nano Banana 2 (no filter)", value: "google/nano-banana-2" },
+  { label: "SDXL-LCM (no filter)", value: "lucataco/sdxl-lcm" },
+  { label: "SDXL Lightning 4-step (no filter)", value: "bytedance/sdxl-lightning-4step" },
 ];
 
 const replicateModels = [
@@ -335,6 +348,39 @@ const AITextSettingsPanel: React.FC<IAITextSettingsPanelMergedProps> = (
             </div>
           </div>
       </section>
+
+      {formData.enabled && (
+        <section>
+          <SectionHeader>
+            Image generation
+          </SectionHeader>
+          <div className={css.panel}>
+            <div className={css.group}>
+              {getSelectField(
+                "Image model",
+                formData?.imageProviderConfig?.replicate?.model ?? "black-forest-labs/flux-1.1-pro",
+                imageModels.map((m) => ({ label: m.label, value: m.value })),
+                (value) => {
+                  const newData = cloneDeep(formData);
+                  const isNonFlux = !value.includes("flux");
+                  newData.imageProviderConfig = {
+                    replicate: { model: value, disableSafetyChecker: isNonFlux },
+                  };
+                  setFormData(newData);
+                }
+              )}
+              <div style={{ fontSize: "11px", opacity: 0.6, marginTop: "4px" }}>
+                Non-Flux models enable disable_safety_checker automatically.
+              </div>
+            </div>
+            <div>
+              <Button loading={saving} intent={"primary"} onClick={handleAIUpdate}>
+                Update
+              </Button>
+            </div>
+          </div>
+        </section>
+      )}
 
       {formData.enabled && (
         <section>
