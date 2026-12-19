@@ -18,7 +18,7 @@ export const ButtonGroupInputForm: React.FC<
       inline
       className={css.main}
     >
-      <ButtonGroup>
+      <ButtonGroup style={{ flexWrap: "wrap" }}>
         {options.map((el, idx) => (
           <Button
             key={`option-${el.value}`}

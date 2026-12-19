@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import { Button, Spinner } from "@blueprintjs/core";
+import { Button, Menu, MenuItem, Popover, Spinner } from "@blueprintjs/core";
 import styles from "./templates-grid-v2.module.scss";
 
 interface TemplatesGridV2Props {
@@ -61,6 +61,21 @@ interface Template {
   industry: Industry;
   documentType: DocumentType;
   language?: string; // Add this
+  // template set: size shown on this card
+  templateSetId?: string;
+  sizeKey?: string;
+  width?: number;
+  height?: number;
+}
+
+/** One size of a template set (same design, different aspect ratio) */
+export interface TemplateSetSize {
+  sizeKey: string;
+  publicTemplateId: string;
+  previewUid: string;
+  width: number;
+  height: number;
+  isDefault: boolean;
 }
 
 export interface TemplateItem {
@@ -70,6 +85,8 @@ export interface TemplateItem {
   documentTypeStr: string;
   promptStr: string;
   similarity: number;
+  /** template set sizes (only when there is more than one) */
+  sizes?: TemplateSetSize[];
 }
 
 interface TemplatesGridV2Props {
@@ -111,6 +128,83 @@ const getAspectRatioClass = (width: number, height: number): string => {
   }
 
   return "square";
+};
+
+/** Small rectangle with the size's proportions */
+const RatioGlyph = ({ width, height }: { width: number; height: number }) => {
+  const max = 14;
+  const scale = max / Math.max(width, height);
+  return (
+    <span
+      style={{
+        display: "inline-block",
+        width: Math.max(4, Math.round(width * scale)),
+        height: Math.max(4, Math.round(height * scale)),
+        border: "1.5px solid currentColor",
+        borderRadius: 2,
+        verticalAlign: "middle",
+      }}
+    />
+  );
+};
+
+/** "Use Template" — with a caret menu of aspect ratios when the template has several sizes */
+const UseTemplateButton = ({
+  sizes,
+  onUse,
+}: {
+  sizes?: TemplateSetSize[];
+  onUse: (size?: TemplateSetSize) => void;
+}) => {
+  if (!sizes || sizes.length < 2) {
+    return (
+      <Button
+        style={{ width: "100%" }}
+        intent="primary"
+        className={`${styles.templateButton} ${styles.useTemplateButton}`}
+        onClick={(e) => {
+          e.stopPropagation();
+          onUse();
+        }}
+      >
+        Use Template
+      </Button>
+    );
+  }
+
+  return (
+    <Popover
+      placement="bottom"
+      minimal
+      fill
+      content={
+        <Menu>
+          {sizes.map((size) => (
+            <MenuItem
+              key={size.sizeKey}
+              icon={<RatioGlyph width={size.width} height={size.height} />}
+              text={size.sizeKey}
+              label={`${size.width}×${size.height}${size.isDefault ? " · default" : ""}`}
+              onClick={(e) => {
+                e.stopPropagation();
+                onUse(size);
+              }}
+            />
+          ))}
+        </Menu>
+      }
+    >
+      <Button
+        style={{ width: "100%" }}
+        intent="primary"
+        rightIcon="caret-down"
+        className={`${styles.templateButton} ${styles.useTemplateButton}`}
+        // no stopPropagation here: Popover (Blueprint 5) toggles on the wrapper's click
+      >
+        Use Template
+      </Button>
+    </Popover>
+  );
 };
 
 const calculateColumnCount = (width: number): number => {
@@ -170,7 +264,14 @@ const TemplatesGridV2: React.FC<TemplatesGridV2Props> = ({
         className={`${styles.masonryItem} ${styles[aspectRatioClass]}`}
       >
         <div className={styles.card}>
-          <div className={styles.imageContainer}>
+          <div
+            className={styles.imageContainer}
+            style={
+              template.template.width && template.template.height
+                ? { aspectRatio: `${template.template.width} / ${template.template.height}` }
+                : undefined
+            }
+          >
             <img
               src={`${import.meta.env.VITE_SAAS_API_URL}/public/public-media/${
                 template.template.previewUid
@@ -191,22 +292,17 @@ const TemplatesGridV2: React.FC<TemplatesGridV2Props> = ({
               <div className={styles.buttonContainer}>
                 <div>{/* Like/Dislike buttons if needed */}</div>
                 <div style={{ flexGrow: "1" }}>
-                  <Button
-                    style={{ width: "100%" }}
-                    intent="primary"
-                    className={`${styles.templateButton} ${styles.useTemplateButton}`}
-                    onClick={(e) => {
-                      e.stopPropagation();
+                  <UseTemplateButton
+                    sizes={template.sizes}
+                    onUse={(size) => {
                       onUseTemplate(
-                        template.id,
+                        size?.publicTemplateId ?? template.id,
                         template.template.language || selectedLanguage,
-                        template.template.previewUid,
+                        size?.previewUid ?? template.template.previewUid,
                         template.template.documentTypeStr,
                       );
                     }}
-                  >
-                    Use Template
-                  </Button>
+                  />
                 </div>
               </div>
             </div>
