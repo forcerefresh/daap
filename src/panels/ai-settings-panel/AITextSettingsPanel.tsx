@@ -109,6 +109,7 @@ const claudeModels = [
 
 const imageModels = [
   { label: "Flux 1.1 Pro (default, safe)", value: "black-forest-labs/flux-1.1-pro" },
+  { label: "Kling v4 Image — 8K, sharp text (Kwaivgi)", value: "kwaivgi/kling-v4-image" },
   { label: "Google Nano Banana 2 (no filter)", value: "google/nano-banana-2" },
   { label: "SDXL-LCM (no filter)", value: "lucataco/sdxl-lcm" },
   { label: "SDXL Lightning 4-step (no filter)", value: "bytedance/sdxl-lightning-4step" },

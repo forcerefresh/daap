@@ -112,7 +112,7 @@ export function createTextObject(
     preload: true,
   };
 
-  object.properties = values;
+  object.properties = { ...(initialValue ?? {}), ...values };
 
   return object;
 }

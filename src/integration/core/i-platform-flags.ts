@@ -1,6 +1,7 @@
 export interface IPlatformFlags {
   hasAccountUI: boolean;        // SAAS: Account + Development tabs in settings (login button is AccountComponent)
   hasLibraryMedia: boolean;     // SAAS: Library Images / Vectors / Masks tabs
+  hasLibraryVideoMedia: boolean; // SAAS: Library Videos tab (env: VITE_ENABLE_VIDEO_LIBRARY)
   hasAiTextAssistant: boolean;  // SAAS: AI assistant button in TextToolbar
   hasLayoutsButton: boolean;    // SAAS: Extensions/Layouts button in header and toolbar
   hasHomeLinkInSearch: boolean; // SAAS: logo as a link + Home/Docs nav in search header
