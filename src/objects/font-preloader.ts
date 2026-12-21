@@ -51,8 +51,9 @@ export class FontPreloader {
 
     if (source === "google") {
       loadCSSContent(
-        "https://fonts.googleapis.com/css?family=" +
-          fontFamily.replace(" ", "+"),
+        "https://fonts.googleapis.com/css2?family=" +
+          fontFamily.replace(/ /g, "+") +
+          "&display=swap",
         fontFamily
       ).then((loadedFontFamily) => {
         this.onLoaded(loadedFontFamily);

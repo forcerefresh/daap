@@ -240,6 +240,26 @@ const MediaLibraryPanel: React.FC<IMediaLibraryPanelMergedProps> = (props) => {
               />
             )}
 
+          {platform.hasLibraryVideoMedia && (
+            <Tab
+              id="libraryVideos"
+              title="Library Videos"
+              panel={
+                <MediaManagementPanel
+                  type="video"
+                  key={forceUpdate}
+                  deleteMediaFunc={deleteLibraryMedias}
+                  fetchMediasFunc={fetchLibraryMedias}
+                  uploadComponent={<></>}
+                  selectionType={selectionType}
+                  onRequestClose={onRequestClose}
+                  isAddObject={false}
+                  onSelect={noop}
+                />
+              }
+            />
+          )}
+
           {includes(panelsToShow, Panels.MyVideos) && (
             <Tab
               id="myVideos"
