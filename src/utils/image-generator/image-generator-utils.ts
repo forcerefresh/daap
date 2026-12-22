@@ -18,6 +18,7 @@ import { convertRGBColor2CSSProperties } from "@daap/utils/utils";
 import { delayPromise } from "@daap/utils/common/delay-utils";
 import { noop } from "lodash-es";
 import { logger } from "webslider-sdk/lib/utils/logger/logger";
+import { buildFontEmbedCSS } from "./font-embed-css";
 
 export interface IGenerateImagesArgs {
   pages: IPages;
@@ -150,6 +151,15 @@ async function generateImage(args: {
         await document.fonts.ready;
         cleanup = await embedFontsForFirefox();
         fontEmbedCSS = await prepareFontsForExport();
+      } else {
+        // own font CSS: html-to-image's own collection re-inserts all remote font
+        // rules into the page on every call, so each next screenshot gets slower
+        try {
+          await document.fonts.ready;
+          fontEmbedCSS = await buildFontEmbedCSS(playerHolderEl);
+        } catch (ex) {
+          logger.app.warn("Font embed CSS failed, html-to-image will collect fonts", ex);
+        }
       }
 
       try {
