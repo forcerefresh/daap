@@ -97,14 +97,14 @@ const AccountSettingsPanel: React.FC<IAccountSettingsPanelMergedProps> = (
           <div className={css.panel}>
             <div>
               <p>
-                Account close means that all your projects, uploads and user
-                details will be deleted and you will be signed off from app.
+                Closing your account signs you out right away. All your
+                projects, uploads and user details are permanently deleted
+                within 30 days. Signing in again before then cancels the
+                deletion.
               </p>
               <p>
-                <strong>Please note:</strong> Uploaded data like images,
-                vectors, fonts, etc. will be deleted after 15 days from account
-                termination. If you prefer to delete files asap, please send as
-                an email to{" "}
+                If you want your data deleted sooner, please send us an email
+                to{" "}
                 <span className="bp5-monospace-text">
                   <strong>contact@forcerefresh.io</strong>
                 </span>
@@ -134,12 +134,11 @@ const AccountSettingsPanel: React.FC<IAccountSettingsPanelMergedProps> = (
                 placeholder={"Type DELETE here"}
               >
                 <>
-                  <p>Deleting a account is permanent and can't be undone.</p>
                   <p>
-                    <strong>Please note:</strong> Uploaded data like images,
-                    vectors, fonts, etc. will be deleted after 15 days from
-                    account termination. If you prefer to delete files asap,
-                    please send as an email to 'contact@forcerefresh.io'
+                    You will be signed out and your data will be permanently
+                    deleted within 30 days. Signing in again before then
+                    cancels the deletion. To delete it sooner, email
+                    contact@forcerefresh.io.
                   </p>
                   <p>
                     To confirm deletion enter "DELETE" word in the field below:
