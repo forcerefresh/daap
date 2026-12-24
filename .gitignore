@@ -20,3 +20,6 @@ yarn-error.log*
 
 # integration repos (checked out separately)
 /integration/*/
+
+# local dev output (e.g. email previews from daap-server: yarn email:preview)
+/dev/
