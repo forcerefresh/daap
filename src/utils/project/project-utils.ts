@@ -40,6 +40,6 @@ const fontPreloader = new FontPreloader();
 
 export function preloadFonts(fonts: GetFontsFuncReturnType) {
   fonts.forEach((font) => {
-    fontPreloader.subscribe(font.fontFamily).then(() => {});
+    fontPreloader.subscribe(font.fontFamily, (font as { weight?: string }).weight).then(() => {});
   });
 }
