@@ -364,6 +364,7 @@ export async function preloadText(props: {
 
   const p = window.WSFontPreloader?.subscribe(
     textValues.font.fontFamily,
+    textValues.bold ? "700" : textValues.font.weight,
   );
 
   try {

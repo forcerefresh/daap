@@ -340,6 +340,7 @@ export async function preloadTextTarget(props: {
 
   const p = window.WSFontPreloader?.subscribe(
     textValues.font.fontFamily,
+    String(textValues.weight ?? textValues.font.weight ?? ""),
   );
 
   try {
